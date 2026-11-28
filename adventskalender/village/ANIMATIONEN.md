@@ -1,0 +1,3 @@
+# Dorfanimationen – 28.11.2026
+
+19 eigenständige SVG-Nahansichten (Tage 1,2,3,4,5,8,10,11,13,14,15,16,17,18,19,21,22,23,24), zusätzlich bestehender Schlittenfilm an Tag 6. Figuren, Gliedmaßen, Gegenstände und Hintergründe sind eigenständige Vektorzeichnungen; keine Ausschnittkopien der Dorfkarte. Die Nahansichten verwenden einen illustrativen Vektorstil statt der gemalten MP4-Ästhetik. Wiedergabe ausschließlich bei aktivem gelöstem Türchen, Wiederholung, Schließen, Pause bei ausgeblendetem Tab, reduzierte Bewegung. Tage 7,9,12,20 behalten ihre passenden Umwelteffekte. Keine zusätzlichen Videodateien oder kostenpflichtigen Dienste.
