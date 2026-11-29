@@ -53,7 +53,7 @@ let audioCtx=null,audioBus=null,audioEnabled=true,playingFoley=[],soundCache=new
     try{audioEnabled=localStorage.getItem('furzipups-sound')!=='off';}catch{}
     const soundButton=document.getElementById('movieSound');
     function soundLabel(){soundButton.textContent=audioEnabled?'Ton an':'Ton aus';soundButton.setAttribute('aria-pressed',String(audioEnabled));}
-    async function unlockAudio(){if(!audioEnabled)return;try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();audioBus=audioCtx.createDynamicsCompressor();audioBus.threshold.value=-9;audioBus.ratio.value=4;audioBus.attack.value=.005;audioBus.release.value=.18;const volume=audioCtx.createGain();volume.gain.value=.82;audioBus.connect(volume);volume.connect(audioCtx.destination);}if(audioCtx.state!=='running')await audioCtx.resume();loadRealFart();}catch{}}
+    async function unlockAudio(){if(!audioEnabled)return;try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();audioBus=audioCtx.createDynamicsCompressor();audioBus.threshold.value=-9;audioBus.ratio.value=4;audioBus.attack.value=.005;audioBus.release.value=.18;const volume=audioCtx.createGain();volume.gain.value=.82;audioBus.connect(volume);volume.connect(audioCtx.destination);}if(audioCtx.state!=='running')await audioCtx.resume();return loadRealFart();}catch{}}
     // iOS requires a real tap before audio playback. Unlock on the answer/continue tap.
     document.addEventListener('click',e=>{if(e.target.closest('#answers button,#next,#cinemaReplay,#chapterGo,#days button'))unlockAudio();},true);
     function stopFoley(){for(const o of playingFoley){try{o.stop();}catch{}}playingFoley=[];}
@@ -81,14 +81,35 @@ let audioCtx=null,audioBus=null,audioEnabled=true,playingFoley=[],soundCache=new
       [[.24,'clack'],[.30,'nervous'],[.42,'final'],[.57,'whoosh'],[.72,'firework'],[.77,'firework'],[.82,'firework']]
     ];
     function cue(name){if(!audioEnabled||!audioCtx||audioCtx.state!=='running')return false;if(fartStyles[name])return fart(name);if(name==='ding'){ding();return true;}if(name==='reward'){jingle();return true;}noiseHit(name);return true;}
-    function filmSounds(c,u,reduce){const list=c.entry&&c.n===3?[[.29,'knock'],[.41,'knock'],[.475,'clack'],[.48,'klo'],[.55,'snow'],[.77,'reward']]:[...soundCues[c.n-1],[.86,'reward']];if(!c.playedCues)c.playedCues=new Set();for(let i=0;i<list.length;i++){const [at,name]=list[i];if(u>=at&&!c.playedCues.has(i)){if(u-at>=.12){c.playedCues.add(i);continue;}if(cue(name)){c.playedCues.add(i);canvas.dataset.lastSound=name;canvas.dataset.soundCount=String(Number(canvas.dataset.soundCount||0)+1);}}}}
+    // Absolute media-clock cues: the published films are drawn at 12 unique frames/s, encoded at 24 fps.
+// Match the first rendered pose after each scripted effect onset; never play an old sound after a stall.
+const chapterPuffs={1:[.54,'bean'],4:[.54,'sock'],8:[.51,'bubble'],9:[.54,'belch'],13:[.52,'rocket'],16:[.50,'nervous'],17:[.46,'turbo'],18:[.57,'tiny'],23:[.61,'nervous'],24:[.386,'final']};
+function chapterCueList(c,duration){
+ if(c.n===3)return [[2.61,'knock'],[3.69,'knock'],[4.30,'clack'],[4.34,'klo'],[4.80,'snow'],[5.42,'reward']];
+ const lastDrawing=duration-1/12,firstAfter=u=>(Math.floor(u*lastDrawing*12)+1)/12;
+ const p=chapterPuffs[c.n],list=soundCues[c.n-1].filter(([at,name])=>!fartStyles[name]).map(([at,name])=>[at*duration,name]);
+ if(p)list.push([firstAfter(p[0]),p[1]]);
+ // No invented fart in a shot without a visible puff. The star is revealed at 0.66 of the regular clips.
+ if(c.n!==24)list.push([firstAfter(.66),'reward']);
+ else list.push([firstAfter(.71),'reward']);
+ return list.sort((a,b)=>a[0]-b[0]);
+}
+function filmSounds(c,mediaSeconds,duration){
+ if(c.entry.audio!=='app'||!Number.isFinite(duration))return;
+ if(!c.cues)c.cues=chapterCueList(c,duration);
+ for(let i=0;i<c.cues.length;i++){const [at,name]=c.cues[i];if(mediaSeconds<at||c.playedCues.has(i))continue;
+  const late=mediaSeconds-at;
+  if(late>.10||!audioEnabled){c.playedCues.add(i);continue}
+  if(cue(name)){c.playedCues.add(i);canvas.dataset.lastSound=name;canvas.dataset.soundCount=String(Number(canvas.dataset.soundCount||0)+1);canvas.dataset.lastCueScheduled=at.toFixed(3);canvas.dataset.lastCuePlayed=mediaSeconds.toFixed(3);}
+ }
+}
     function foley(day,phase){if(phase==='village'&&audioEnabled){jingle();noiseHit('firework',.55);noiseHit('firework',1.15);noiseHit('firework',1.95);}}
     function movieCaption(day,caption,progress){const el=document.getElementById('movieCaption');el.hidden=false;document.getElementById('movieChapter').textContent=day===24?'FINALE · HEILIGABEND':'FURZIPUPS · KAPITEL '+day;document.getElementById('movieLine').textContent=caption;document.getElementById('movieProgress').style.width=Math.round(100*Math.max(0,Math.min(1,progress)))+'%';}
 
     
 function reset(){
   token++;cancelAnimationFrame(raf);stopFoley();cartoon=null;
-  cartoonVideo.onloadedmetadata=null;cartoonVideo.onerror=null;cartoonVideo.onended=null;cartoonVideo.onpause=null;cartoonVideo.onclick=null;
+  cartoonVideo.onloadedmetadata=null;cartoonVideo.onerror=null;cartoonVideo.onended=null;cartoonVideo.onpause=null;cartoonVideo.onclick=null;cartoonVideo.onseeking=null;cartoonVideo.onwaiting=null;
   cartoonVideo.pause();cartoonVideo.removeAttribute('src');cartoonVideo.load();cartoonVideo.hidden=true;
   $('movieCaption').hidden=true;soundButton.hidden=true;loader.hidden=true;replay.hidden=true;
   canvas.dataset.sceneMode='village';canvas.dataset.eventComplete='false';
@@ -106,13 +127,13 @@ function frame(t){
   const c=cartoon,u=Math.min(1,cartoonVideo.currentTime/(cartoonVideo.duration||1));
   const caption=chapters[c.n-1][10][c.n===3?(u<.28?0:u<.48?1:u<.77?2:3):(u<.4?0:u<.61?1:u<.82?2:3)];
   movieCaption(c.n,caption,u);$('eventText').textContent=caption;canvas.dataset.eventPhase=u<.18?'reveal':u<.4?'setup':u<.61?'action':u<.82?'effect':'reward';
-  if(!cartoonVideo.paused&&!c.complete)filmSounds(c,u,false);
+  if(!cartoonVideo.paused&&!cartoonVideo.seeking&&!c.complete)filmSounds(c,cartoonVideo.currentTime,cartoonVideo.duration);
   if(!c.complete)raf=requestAnimationFrame(()=>frame(t));
 }
 async function start(n){
   if(blocked(n)||!done.has(n))return;
   reset();const t=token;
-  canvas.dataset.soundCount='0';canvas.dataset.lastSound='';canvas.dataset.eventDay=String(n);canvas.dataset.eventComplete='false';
+  canvas.dataset.soundCount='0';canvas.dataset.lastSound='';delete canvas.dataset.lastCueScheduled;delete canvas.dataset.lastCuePlayed;canvas.dataset.eventDay=String(n);canvas.dataset.eventComplete='false';
   loader.hidden=false;status.textContent='';$('eventContinue').disabled=false;
   try{
     const res=await fetch('/renders/cartoon/manifest.json',{cache:'no-store'});
@@ -127,11 +148,11 @@ async function start(n){
     if(!Number.isFinite(cartoonVideo.duration)||Math.abs(cartoonVideo.duration-entry.seconds)>.5)throw Error('Invalid duration');
     cartoonVideo.hidden=false;loader.hidden=true;soundButton.hidden=false;status.textContent='2D-Cartoon';canvas.dataset.sceneMode='cartoon';canvas.dataset.animationSource='Cartoon';
     cartoonVideo.onerror=()=>fail(n,t);
-    cartoonVideo.onpause=()=>stopFoley();
-    cartoonVideo.onended=()=>{if(t!==token||!cartoon)return;cartoon.complete=true;frame(t);canvas.dataset.eventComplete='true';$('eventText').textContent=chapters[n-1][6];$('eventTitle').textContent=n===24?'WEIHNACHTEN GERETTET!':'Sternensplitter '+n+' gefunden!';replay.textContent='Nochmal ansehen';replay.hidden=false;};
+    cartoonVideo.onpause=()=>stopFoley();cartoonVideo.onwaiting=()=>stopFoley();cartoonVideo.onseeking=()=>stopFoley();
+    cartoonVideo.onended=()=>{if(t!==token||!cartoon)return;cartoon.complete=true;stopFoley();frame(t);canvas.dataset.eventComplete='true';$('eventText').textContent=chapters[n-1][6];$('eventTitle').textContent=n===24?'WEIHNACHTEN GERETTET!':'Sternensplitter '+n+' gefunden!';replay.textContent='Nochmal ansehen';replay.hidden=false;};
     cartoonVideo.onclick=()=>{unlockAudio();if(cartoonVideo.paused&&!cartoon.complete)cartoonVideo.play().catch(()=>{});else if(!cartoonVideo.paused)cartoonVideo.pause()};
     replay.onclick=()=>{if(t!==token||!cartoon)return;unlockAudio();stopFoley();cartoon.playedCues=new Set();cartoon.complete=false;cartoonVideo.currentTime=0;canvas.dataset.eventComplete='false';canvas.dataset.soundCount='0';replay.hidden=true;cancelAnimationFrame(raf);frame(t);cartoonVideo.play().catch(()=>{status.textContent='Zum Abspielen auf den Film tippen.'})};
-    frame(t);try{await cartoonVideo.play()}catch{if(t===token)status.textContent='Zum Abspielen auf den Film tippen.'}
+    if(audioEnabled&&entry.audio==='app'){await Promise.race([unlockAudio(),new Promise(r=>setTimeout(r,650))]);if(t!==token)return;}frame(t);try{await cartoonVideo.play()}catch{if(t===token)status.textContent='Zum Abspielen auf den Film tippen.'}
   }catch(e){fail(n,t)}
 }
 window.addEventListener('village-event',e=>{if(e.detail)start(e.detail);else reset()});

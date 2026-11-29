@@ -427,7 +427,7 @@ function bSnow(s,at,x,y,dir=1,scale=1){const dt=s-at,u=lin(dt,0,.64);if(dt<0||dt
 function bGlow(x,y,r,a){if(a<=0)return;const c=bookCtx;c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,218,151,'+a+')');g.addColorStop(.25,'rgba(255,196,98,'+a*.4+')');g.addColorStop(1,'rgba(255,176,74,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore()}
 function bSmoke(s,x,y){const c=bookCtx;for(let j=0;j<5;j++){const u=lin(s-.55-j*.37,0,2.4);if(u<=0||u>=1)continue;const xx=x-20*u+17*S(u*PI*1.7+j*.9),yy=y-126*u,r=8+u*24;c.save();c.globalAlpha=.40*S(PI*u);const g=c.createRadialGradient(xx,yy,2,xx,yy,r);g.addColorStop(0,'#f5ede5');g.addColorStop(1,'rgba(215,216,220,0)');c.fillStyle=g;c.fillRect(xx-r,yy-r,r*2,r*2);c.restore()}}
 function bElf(s,x,y,h,pose,angle=0,flip=false,tilda=false){bSprite(pose,x,y,h,angle,flip,1,.98,tilda&&bookTilda?bookTilda:bookAtlas)}
-function bSled(s,x,y,scale,angle=0,pose=5){const c=bookCtx;c.save();c.translate(x,y);c.rotate(angle*PI/180);bSprite(10,0,0,117*scale);bSprite(pose,-14*scale,-68*scale,181*scale);c.restore()}
+function bSled(s,x,y,scale,angle=0,pose=5){const c=bookCtx;c.save();c.translate(x,y);c.rotate(angle*PI/180);bSprite(10,0,0,117*scale,0,true);bSprite(pose,-14*scale,-68*scale,181*scale);c.restore()}
 function bDuck(s,x,y,h,step,face=1){const c=bookCtx;const [sx,sy,sw,sh]=bookBounds[9],w=h*sw/sh,bodyH=sh-48,footH=48,k=step*PI*2; c.save();c.translate(x,y);c.scale(face,1);
  // Legs and feet independently swing underneath the body, hidden at the feather overlap.
  for(let j=0;j<2;j++){const fw=sw/2,dx=(j-.5)*w*.55,fy=-h*.095,rot=S(k+j*PI)*.23;c.save();c.translate(dx,fy);c.rotate(rot);c.drawImage(bookAtlas,sx+j*fw,sy+bodyH,fw,footH,-w/4,-h*footH/sh*.37,w/2,h*footH/sh);c.restore()}
@@ -444,15 +444,15 @@ function drawBook(day,s){
  bShadow(dx,489,108,.34,air);bSprite(8,dx,489-air,205, -12*jump+5*jump2,s>3.25);
  bPuff(s,at,220,397,-1,.8);bSnow(s,2.58,dx,484,-1,.6);heroCaption(s,[[0,'Der Werkstatthund schnuppert im Schnee.'],[1.0,'Furzipups hält die Luft an …'],[2,'PFFFFT!'],[2.15,'Der Hund erschrickt!'],[3.25,'Er schaut Furzipups empört an.']]);}
  if(day===4){const at=2.1,prep=phase(s,1.1,1.9),wave=s>=at?Math.exp(-(s-at)*1.9)*S((s-at)*12):0;const pose=s<1.1?0:s<at?1:s<2.47?2:3;
- bShadow(716,490,86);bElf(s,716,490-(s>=at&&s<2.47?16*S(PI*lin(s,at,2.47)):0),pose===1?232:260,pose,-5*wave,true);
+ bShadow(248,490,86);bElf(s,248,490-(s>=at&&s<2.47?16*S(PI*lin(s,at,2.47)):0),pose===1?232:260,pose,-5*wave,true);
  // Fabric pivots at the rope. No second static copy; the rope remains on the plate.
  bSprite(12,473,99,253+wave*12,18*wave,false,1+.12*wave,.025);
  c.save();c.strokeStyle='#d6a868';c.lineWidth=5;c.lineCap='round';for(const x of [430,514]){c.beginPath();c.moveTo(x,85);c.lineTo(x,106);c.stroke()}c.restore();
- bPuff(s,at,750,393,-1,.92);heroCaption(s,[[0,'Wer hat die Unterhose aufgehängt?'],[1.1,'Furzipups grinst …'],[2.1,'PFFFFRT!'],[2.3,'Die Hose flattert wie ein Windsack!'],[4.2,'Alles hängt wieder an seinem Platz.']]);}
+ bPuff(s,at,315,393,1,1.05);heroCaption(s,[[0,'Wer hat die Unterhose aufgehängt?'],[1.1,'Furzipups grinst …'],[2.1,'PFFFFRT!'],[2.3,'Die Hose flattert wie ein Windsack!'],[4.2,'Alles hängt wieder an seinem Platz.']]);}
  if(day===5){const release=1.85,at=2.15,u=lin(s,release,2.55),duck=phase(s,2.0,2.25)*(1-phase(s,2.65,3.25)),pose=s<.9?0:s<release?4:s<2.36?6:s<3.5?0:3;
  bShadow(232,490,92);bElf(s,232,490,pose===4?270:260,pose,0);
  bShadow(746,490,86);bElf(s,746,490,260-30*duck,duck>.4?1:s>3.5?3:0,0,true,true);
- if(s>=release&&s<2.55){const x=173+555*u,y=316-107*S(PI*u);const g=c.createRadialGradient(x-5,y-6,1,x,y,17);g.addColorStop(0,'#fffefa');g.addColorStop(.75,'#e5e7e3');g.addColorStop(1,'#aabac4');c.fillStyle=g;c.beginPath();c.arc(x,y,17,0,2*PI);c.fill()}
+ if(s>=release&&s<2.55){const x=121+607*u,y=316-107*S(PI*u);const g=c.createRadialGradient(x-5,y-6,1,x,y,17);g.addColorStop(0,'#fffefa');g.addColorStop(.75,'#e5e7e3');g.addColorStop(1,'#aabac4');c.fillStyle=g;c.beginPath();c.arc(x,y,17,0,2*PI);c.fill()}
  bPuff(s,at,165,420,-1,.75);bSnow(s,2.55,755,307,1,.85);heroCaption(s,[[0,'Schneeballschlacht!'],[.9,'Ausholen …'],[release,'Der Schneeball fliegt!'],[at,'PFFT!'],[2.55,'Ausgewichen!'],[3.5,'Ein zweiter Schuss kam aus der falschen Richtung!']]);}
  if(day===6||day===8){
  const at=bookTimes[day][1],u=lin(s,at,at+1.22),v=lin(s,at+1.22,at+2.47),speed=u*u*.51+(v-.5*v*v)*.98,travel=clampMini(speed),j=lin(s,at+.59,at+1.46),air=51*S(PI*j),land=8*S(PI*lin(s,at+1.46,at+1.76));
@@ -460,14 +460,16 @@ function drawBook(day,s){
  if(day===8){const a=phase(s,.72,3.6),xx=220+565*a; bShadow(xx,422,78,.27);bSled(s,xx,423,.66,0,5)}
  bShadow(x,485,112,.35,air);bSled(s,x,y,.99,angle,s>at+.5&&s<at+1.7?7:5);
  bPuff(s,at,104,378,-1,1);bSnow(s,at+1.46,x-80,481,-1,1);heroCaption(s,[[0,day===8?'Zwei Schlitten am Start!':'Bereit?'],[at-.7,'Furzipups holt tief Luft …'],[at,'PFFFFFRRRT!'],[at+1.46,'RUMMS!'],[at+2.47,'„Das war mein Turboantrieb!“']]);}
- if(day===14){const at=2.42,move=kf(s,[[0,0],[2.3,188],[2.57,193],[3.7,193],[5.6,376]]);for(let i=2;i>=0;i--){const pause=phase(s,at+i*.05,at+.15+i*.05)*(1-phase(s,3.4+i*.06,3.7+i*.06)),x=290+move-i*142,y=477+i*6,h=[166,139,116][i],hop=i===1?18*S(PI*lin(s,2.45,2.88)):0;bShadow(x,y,57-i*7,.33,hop);bDuck(s,x,y-hop,h,s*2.1*(1-pause),s>2.6+i*.05&&s<3.35&&i===0?-1:1)}
+ if(day===14){const at=2.42,move=kf(s,[[0,0],[2.3,188],[2.57,193],[3.7,193],[5.6,376]]);for(let i=2;i>=0;i--){const pause=phase(s,at+i*.05,at+.15+i*.05)*(1-phase(s,3.4+i*.06,3.7+i*.06)),x=290+move-i*142,y=477+i*6,h=[166,139,116][i],hop=i===1?18*S(PI*lin(s,2.45,2.88)):0;bShadow(x,y,57-i*7,.33,hop);bDuck(s,x,y-hop,h,move/54+i*.31,s>2.6+i*.05&&s<3.35&&i===0?-1:1)}
  bPuff(s,at,335,438,-1,.50);heroCaption(s,[[0,'Eins, zwei, drei …'],[at,'Pip!'],[2.65,'Alle bleiben stehen.'],[3.0,'„Quak?!“'],[3.7,'Die Enten tun so, als wäre nichts gewesen.']]);}
  if(day===19){const at=2.48,walk=phase(s,0,at),x=176+233*walk+18*phase(s,at,2.8),tilt=kf(s,[[0,0],[at,3],[2.64,-19],[2.95,20],[3.22,-10],[3.55,5],[3.9,0],[5.8,0]]),pose=s<at?1:s<3.5?2:3;
  bShadow(x,489,88);bElf(s,x,489-(pose===2?10:0),pose===1?236:260,pose,tilt*.3);
- const gx=x+161,gy=435,h=244,w=h*240/305;
- if(s<3.16){bSprite(14,gx,gy,h,tilt);}
- else{const split=71; bPart(680,969+split,240,305-split,gx,gy,w,h*(305-split)/305,tilt,1);const u=lin(s,3.16,4.10),yy=gy-h+h*split/305+((490-(gy-h+h*split/305))*u*u),xx=gx+120*u;
- bPart(680,969,240,split,xx,yy,w,h*split/305,tilt+80*u*(1-u),1);bShadow(xx,493,47,.23);bSnow(s,4.10,xx,488,1,.45);}
+ const gx=x+161,gy=435,h=244,w=h*240/305,split=71,lower=h*(305-split)/305;
+ if(s<3.16){bSprite(14,gx,gy,h,tilt,false,1,1);}
+ else{bPart(680,969+split,240,305-split,gx,gy,w,lower,tilt,1);
+ const releaseX=176+233+18+161,releaseAngle=kf(3.16,[[0,0],[at,3],[2.64,-19],[2.95,20],[3.22,-10],[3.55,5],[3.9,0],[5.8,0]]),a=releaseAngle*PI/180;
+ const startX=releaseX+lower*S(a),startY=gy-lower*Math.cos(a),u=lin(s,3.16,4.10),bounce=8*S(PI*lin(s,4.10,4.39)),yy=startY+(490-startY)*u*u-bounce,xx=startX+120*u;
+ bShadow(xx,493,47,.23,Math.max(0,490-yy));bPart(680,969,240,split,xx,yy,w,h*split/305,releaseAngle*(1-u)+80*u*(1-u),1);bSnow(s,4.10,xx,488,1,.45);}
  bPuff(s,at,x-76,412,-1,.80);heroCaption(s,[[0,'Vorsicht, der Stapel ist hoch!'],[at,'PFFFFT!'],[2.7,'Wackel, wackel …'],[3.16,'Ein Geschenk macht sich selbstständig!'],[4.42,'„Drei von vier. Gar nicht schlecht!“']]);}
  drawBookMore(day,s);
  const at=bookTimes[day][1];if(at!==undefined&&s>=at&&!miniCues.has('book')){miniCues.add('book');if(s-at<=.12&&miniFart(bookTimes[day][2])){bookScene.dataset.cue=s.toFixed(3);bookScene.dataset.sound='recording'}}
