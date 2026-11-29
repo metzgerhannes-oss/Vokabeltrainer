@@ -153,7 +153,7 @@ function cbDraw(c,s){
  const wag=cbPose(s,[[0,0],[.52,1],[.7,0],[1.3,3],[1.58,2],[1.76,3],[1.95,0],[2.13,4],[2.32,3],[2.51,2],[2.72,4],[2.92,3],[3.14,0],[3.38,4],[3.7,13],[4.25,15],[5.2,14]]);
  // Whole painted cels, with the head facing alternate directions. No duplicated head or body.
  const bob=3*Math.sin((s-1.3)*11)*cbEase(s,1.3,1.55)*(1-cbEase(s,3.1,3.7));cbShadow(630,483,135);cbDeer(images,wag,630,483,325,false,bob*.22);
- cbShadow(224,490,76);cbSprite(images,s<1.2?0:s<4.25?4:3,224,490,215,0);
+ cbShadow(224,490,76);cbSprite(images,s<1.2?0:s<4.25?1:3,224,490,215,0);
  const ring=cbEase(s,1.55,1.8)*(1-cbEase(s,3.0,3.45));if(ring>0){ca.save();ca.strokeStyle='rgba(250,218,143,'+(.68*ring)+')';ca.lineWidth=3;ca.lineCap='round';for(let j=0;j<3;j++){ca.beginPath();ca.arc(725,353,25+j*10,-.8,.65);ca.stroke()}ca.restore()}
  cbReward(s,4.25,700,360);step=s<1.3?0:s<1.76?1:s<4.25?2:3;
  }
