@@ -344,12 +344,12 @@ function loadKnut(){
  }return knutLoading;
 }
 function paintKnut(s,day){
- const comedy=day===16, timeline=comedy?knutComedy:knutQuiet;
+ const comedy=day===16||day===22, timeline=comedy?knutComedy:knutQuiet;
  let index=0;for(const [at,i] of timeline)if(s>=at)index=i;
  const ctx=knutCtx;ctx.clearRect(0,0,960,540);
  // The same cel coordinate system for all poses; stabilize ground contact.
- const scale=1.16,box=knutSizes[index],x=250+(comedy?105*phase(s,2.31,3.01):0);
- const j=comedy?lin(s,2.31,2.96):0,air=comedy?74*4*j*(1-j):0,land=comedy?7*S(PI*lin(s,2.96,3.18)):0;
+ const scale=1.16,box=knutSizes[index],x=250+(comedy?(day===22?48:105)*phase(s,2.31,3.01):0);
+ const j=comedy?lin(s,2.31,2.96):0,air=comedy?(day===22?32:74)*4*j*(1-j):0,land=comedy?7*S(PI*lin(s,2.96,3.18)):0;
  const ground=490,foot=box[1]+box[3],y=ground-foot*scale-air+land;
  const sx=index%4*362,sy=Math.floor(index/4)*271;
  ctx.save();
@@ -367,8 +367,8 @@ function paintKnut(s,day){
  }
  const dt2=s-2.95,v=lin(dt2,0,.48);
  if(dt2>=0&&dt2<=.48){ctx.save();ctx.globalAlpha=1-v;ctx.fillStyle='#fff4e4';for(let k=0;k<19;k++){const q=(k*37%101)/100,dir=k%2?1:-1,cx=x+170*scale+dir*(17+q*72)*v,cy=489-(13+q*25)*4*v*(1-v);ctx.beginPath();ctx.arc(cx,cy,2+k%3,0,2*PI);ctx.fill()}ctx.restore()}
- if(s>=2.19&&!miniCues.has('knut')){miniCues.add('knut');if(s-2.19<=.12&&miniFart(.96)){knutScene.dataset.cue=s.toFixed(3);knutScene.dataset.sound='recording'}}
- heroCaption(s,[[0,'Knut genießt den Winterabend.'],[1.28,'Was gluckert denn da?'],[2.19,'BRRRP!'],[2.31,'Huch!'],[3.01,'RUMMS!'],[3.26,'„Wer war das denn?“'],[3.85,'„Oh. Das war wohl ich.“']]);
+ if(s>=2.19&&!miniCues.has('knut')){miniCues.add('knut');if(s-2.19<=.12&&miniFart(day===22?1.46:.96)){knutScene.dataset.cue=s.toFixed(3);knutScene.dataset.sound='recording'}}
+ heroCaption(s,day===22?[[0,'Knut schaut über das verschneite Dorf.'],[1.28,'„Hier oben hört mich bestimmt niemand …“'],[2.19,'PIP-PFFFFT!'],[2.31,'Hoppla!'],[3.01,'Knut schaut sich um.'],[3.85,'„Das war der Wind. Ganz bestimmt!“']]:[[0,'Knut genießt den Winterabend.'],[1.28,'Was gluckert denn da?'],[2.19,'BRRRP!'],[2.31,'Huch!'],[3.01,'RUMMS!'],[3.26,'„Wer war das denn?“'],[3.85,'„Oh. Das war wohl ich.“']]);
  }else{heroCaption(s,[[0,'Knut schaut über das verschneite Dorf.'],[1.42,'Was hört er da?'],[2.75,'Alles ist gut.'],[3.75,'Ein schöner Winterabend.']])}
  knutScene.dataset.pose=String(index);
 }
@@ -376,7 +376,7 @@ function resetKnut(){knutScene.hidden=true;stage.style.display='';knutCtx.clearR
 async function startKnut(){
  miniStop();const epoch=miniEpoch,day=miniDay,duration=day===16?5.3:5.1;miniDuration=duration*1000;
  stage.style.display='none';knutScene.hidden=false;miniCues=new Set();delete knutScene.dataset.sound;delete knutScene.dataset.cue;knutScene.dataset.progress='0';miniReplay.disabled=true;miniStatus.textContent='Die Bilderbuchszene wird geladen …';
- const ready=await Promise.all([loadKnut(),day===16&&sledEnabled?Promise.race([unlockSled(),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()]);
+ const ready=await Promise.all([loadKnut(),(day===16||day===22)&&sledEnabled?Promise.race([unlockSled(),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()]);
  if(epoch!==miniEpoch||!mini.open||miniDay!==day||!active.has(day))return;
  if(!ready[0]){miniStatus.textContent='Bilder konnten nicht geladen werden. Bitte erneut versuchen.';miniReplay.disabled=false;return}
  miniPlaying=true;miniStart=performance.now();
