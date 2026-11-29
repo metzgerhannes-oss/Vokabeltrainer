@@ -163,16 +163,17 @@ function heroBuild(day){
   R(sleigh,-94,-13,181,16,'#d0a36b',4,ink,2);L(sleigh,-86,-7,79,-7,'#f0ce94',2);
   P(sleigh,'M-98 -24Q-135 -66 -107 -98L-84 -90Q-102 -67 -73 -25Z','#855142',ink,3);
   const rope=P(sleigh,'M56 -12Q47 -61 23 -88','none','#e2c99b',3.5);
+  // Seated knees point forward; the rider's feet rest on the runners.
   const scarf=rider.tail;
   return t=>{const s=t*duration;
    const a=phase(s,.62,1.12),hold=1-phase(s,1.31,1.48);
-   const launch=lin(s,1.38,2.65),travel=launch**1.8,brake=phase(s,2.65,3.85);
-   const x=190+380*travel+188*brake,hop=44*S(PI*lin(s,2.02,2.83)),land=18*S(PI*lin(s,2.83,3.12));
+   const launch=lin(s,1.38,2.65),brake=lin(s,2.65,3.85),peak=2*568/(1.27+1.20);
+   const x=190+peak*.5*1.27*launch*launch+peak*1.20*(brake-.5*brake*brake),hop=44*S(PI*lin(s,2.02,2.83)),land=18*S(PI*lin(s,2.83,3.12));
    const y=433-hop+land,angle=kf(s,[[0,0],[1.12,-3],[1.34,-3],[1.53,-11],[2.10,-7],[2.48,5],[2.85,-4],[3.13,3],[3.46,0],[5.2,0]]);
    T(vehicle,x,y,angle);T(shadowEl,x,461,0,1-hop/150);
    const wind=kf(s,[[0,0],[1.38,0],[1.62,35],[2.7,49],[3.8,12],[4.1,0],[4.3,-4],[4.6,0]]);
    heroPose(rider,{x:0,y:-14,s:.89,angle:kf(s,[[0,0],[1.12,-13],[1.31,-13],[1.60,-22],[2.1,6],[2.83,-5],[3.2,0],[4.15,0],[4.55,-7],[5.2,-7]]),squash:.12*a*hold,left:-63-28*phase(s,4.0,4.36),right:73,head:kf(s,[[0,-3],[1.10,-16],[1.38,-16],[1.66,13],[3.1,0],[4.2,-13],[5.2,-13]]),wind,smile:s<1.38?-1:s<3.4?-.6:1});
-   cloud.draw(s,1.38,88,415,-1,1.2);powder.draw(s,2.83,x-55,453,-1,1.2,.8);
+   T(rider.legs[0],-17,-51,-66);T(rider.legs[1],17,-51,-77);cloud.draw(s,1.38,88,415,-1,1.2);powder.draw(s,2.83,x-55,453,-1,1.2,.8);
    heroCaption(s,[[0,'Bereit?'],[.7,'Furzipups hält die Luft an …'],[1.38,'PFFFFFRRRT!'],[2.83,'RUMMS!'],[3.9,'„Das war mein Turboantrieb!“']]);
   };
  }
