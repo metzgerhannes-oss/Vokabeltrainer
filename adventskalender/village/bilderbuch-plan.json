@@ -126,7 +126,8 @@
         }
       ],
       "check": "Vier Hundebeine, Pfotenkontakt, Nase und Blick eindeutig",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 4,
@@ -164,7 +165,8 @@
         }
       ],
       "check": "Nur Stoff verformt sich; Leine, Pfosten, Hintergrund unverändert",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 5,
@@ -206,7 +208,8 @@
         }
       ],
       "check": "Ein Ball, durchgehende Flugbahn, sichtbare Handfreigabe, Wolke am Verursacher",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 6,
@@ -252,7 +255,8 @@
         }
       ],
       "check": "Schlitten und sitzender Fahrer verbunden; kontinuierliche Geschwindigkeit, Schal unabhängig",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 7,
@@ -284,7 +288,8 @@
       ],
       "audio": [],
       "check": "Keine Figur nötig; Lichtmaske statt Neuzeichnung der Häuser",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 8,
@@ -326,7 +331,8 @@
         }
       ],
       "check": "Zwei getrennte Schlitten; Hang, Bergsilhouette und Kamera unverändert",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 9,
@@ -354,7 +360,8 @@
       ],
       "audio": [],
       "check": "Rauch nur oberhalb des Schornsteins; Dach und Fenster statisch",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 10,
@@ -452,7 +459,8 @@
       ],
       "audio": [],
       "check": "Nur Wasserreflexe und Lichtmaske bewegen sich; Brückengeometrie stabil",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 13,
@@ -536,7 +544,8 @@
         }
       ],
       "check": "Zwei Beine je Ente, versetzte Schritte; gleiche drei Enten; kein Doppelbild",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 15,
@@ -754,7 +763,8 @@
         }
       ],
       "check": "Exakt vier Pakete, oberes löst sich ohne Kopie, drei verbleiben",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 20,
@@ -786,7 +796,8 @@
       ],
       "audio": [],
       "check": "Nur Lichtmasken; keine wechselnde Architektur oder Kamera",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
     },
     {
       "day": 21,
