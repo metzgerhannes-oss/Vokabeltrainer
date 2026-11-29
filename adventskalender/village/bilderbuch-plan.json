@@ -50,7 +50,8 @@
         }
       ],
       "check": "Figur und Zahnrad getrennt; exakt ein Zahnrad, Bodenkontakt",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 2,
@@ -88,7 +89,8 @@
         }
       ],
       "check": "Drehpunkt an Kufen; kein zweites Pferd; Schaukel schwingt gedämpft aus",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 3,
@@ -209,7 +211,7 @@
       ],
       "check": "Ein Ball, durchgehende Flugbahn, sichtbare Handfreigabe, Wolke am Verursacher",
       "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
-      "implementation": "Painted separate plate and sprite/effect layers; final visual acceptance open. Day 3 uses two startled hops, day 5 shares elf design with opposing pose; not full skeletal animation."
+      "implementation": "Distinct teal-clothed secondary elf variant; separate snowball and effects; final visual acceptance open."
     },
     {
       "day": 6,
@@ -393,7 +395,8 @@
       ],
       "audio": [],
       "check": "Feste Schiene, keine rutschenden Räder, ein Zug",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 11,
@@ -431,7 +434,8 @@
         }
       ],
       "check": "Instrumente bleiben an Händen; Noten als eigenständige Partikel",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 12,
@@ -502,7 +506,8 @@
         }
       ],
       "check": "Kufen bleiben bis zum Sturz auf dem Eis; beide Beine und Arme sichtbar",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 14,
@@ -583,7 +588,8 @@
         }
       ],
       "check": "Karotte bleibt ein Objekt; Gesicht sitzt durchgehend auf dem Kopf",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 16,
@@ -679,7 +685,8 @@
         }
       ],
       "check": "Eigene Stallkulisse; Knut-Posen wiederverwenden, Stroh separat; kein Hintergrundwechsel",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 18,
@@ -721,7 +728,8 @@
         }
       ],
       "check": "Ein einzelner bewegter Keks, Ofen und Theke bleiben fest",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 19,
@@ -835,7 +843,8 @@
         }
       ],
       "check": "Zeiger rotieren um festen Mittelpunkt; Glocke separat; Ziffern unverändert",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 22,
@@ -931,7 +940,8 @@
         }
       ],
       "check": "Eigene Gesichter und Blickrichtungen; Notenblätter bleiben an Händen",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     },
     {
       "day": 24,
@@ -1003,7 +1013,8 @@
         }
       ],
       "check": "Baumspitze, Füße und Stern vollständig im Bild; Knut bleibt dieselbe Figur; kein Figurentausch oder Flackern",
-      "status": "planned-not-converted"
+      "status": "fixed-plate-renderer-integrated-visual-acceptance-open",
+      "implementation": "Painted cutouts/props or separate light/clock/rail effects; no full-frame redrawing; final visual acceptance open."
     }
   ]
 }
