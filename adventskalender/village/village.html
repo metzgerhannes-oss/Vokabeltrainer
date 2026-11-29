@@ -43,7 +43,7 @@ else{let c=circle(0,0,kind==='final'?72:40,'url(#glow)',0);anim(c,'opacity','0;1
 function ambient(){const root=$('ambient');root.replaceChildren();if(!motion)return;for(const [day,x,y,kind] of [[1,84,226,'glow'],[5,197,340,'ball'],[7,78,71,'glow'],[9,400,130,'steam'],[10,470,53,'steam'],[12,453,319,'glow'],[17,934,291,'puff'],[20,790,150,'glow'],[23,576,234,'glow'],[24,563,80,'glow']]){if(!active.has(day))continue;const c=node('circle',{cx:x,cy:y,r:kind==='glow'?23:4,fill:kind==='glow'?'url(#glow)':kind==='ball'?'#fffefa':'#e9e5dd',opacity:0},root);if(kind==='glow')node('animate',{attributeName:'opacity',values:'.05;.65;.05',dur:'3.6s',begin:day%3*.6+'s',repeatCount:'indefinite'},c);else{node('animateMotion',{path:kind==='ball'?'M-25 8 Q0 -35 40 4':kind==='puff'?'M0 0 Q-14 -12 -37 -7':'M0 0 Q-9 -16 -18 -38',dur:'3s',begin:day%4*.7+'s',repeatCount:'indefinite'},c);node('animate',{attributeName:'opacity',values:'0;.85;.6;0;0',dur:'3s',begin:day%4*.7+'s',repeatCount:'indefinite'},c);if(kind!=='ball')node('animate',{attributeName:'r',values:'3;8;13;16',dur:'3s',repeatCount:'indefinite'},c)}}}
 
 const sledDialog=$('sledDialog'),sledFilm=$('sledFilm'),sledStatus=$('sledStatus'),sledReplay=$('sledReplay'),sledSound=$('sledSound');
-let filmDay=0;let sledCtx=null,sledBuffer=null,sledLoad=null,sledSource=null,sledGain=null,sledPlayed=false,sledRaf=0,sledToken=0,sledEnabled=true;
+let filmDay=0;let sledCtx=null,sledBuffer=null,sledLoad=null,sledSource=null,sledGain=null,sledPeak=1,sledPlayed=false,sledRaf=0,sledToken=0,sledEnabled=true;
 try{sledEnabled=localStorage.getItem('furzipups-sound')!=='off'}catch{}
 function sledLabel(){sledSound.textContent=sledEnabled?'Ton an':'Ton aus';sledSound.setAttribute('aria-pressed',String(sledEnabled))}
 function stopSledAudio(){if(sledSource){try{sledSource.stop()}catch{}sledSource=null}}
@@ -52,7 +52,7 @@ async function unlockSled(){
  try{
   if(!sledCtx){const AC=window.AudioContext||window.webkitAudioContext;sledCtx=new AC();sledGain=sledCtx.createDynamicsCompressor();sledGain.threshold.value=-8;sledGain.ratio.value=5;sledGain.connect(sledCtx.destination)}
   if(sledCtx.state!=='running')await sledCtx.resume();
-  if(!sledLoad)sledLoad=fetch('/renders/audio/fart.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Audio');return r.arrayBuffer()}).then(b=>sledCtx.decodeAudioData(b)).then(b=>{sledBuffer=b;return b}).catch(()=>{sledLoad=null;return null});
+  if(!sledLoad)sledLoad=fetch('/renders/audio/fart.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Audio');return r.arrayBuffer()}).then(b=>sledCtx.decodeAudioData(b)).then(b=>{sledBuffer=b;let peak=0;for(let ch=0;ch<b.numberOfChannels;ch++)for(const x of b.getChannelData(ch))peak=Math.max(peak,Math.abs(x));sledPeak=Math.max(.02,peak);return b}).catch(()=>{sledLoad=null;return null});
   await sledLoad;
  }catch{}
 }
@@ -316,8 +316,8 @@ let miniCues=new Set();
 function miniFart(rate=1){
  if(!sledEnabled||!sledBuffer||sledCtx?.state!=='running')return false;
  stopSledAudio();const src=sledCtx.createBufferSource(),gain=sledCtx.createGain();
- src.buffer=sledBuffer;src.playbackRate.value=rate;let peak=0;for(let ch=0;ch<sledBuffer.numberOfChannels;ch++)for(const x of sledBuffer.getChannelData(ch))peak=Math.max(peak,Math.abs(x));
- gain.gain.value=Math.min(5,.95/Math.max(.02,peak));src.connect(gain);gain.connect(sledGain);sledSource=src;src.onended=()=>{if(sledSource===src)sledSource=null;src.disconnect();gain.disconnect()};src.start();return true;
+ src.buffer=sledBuffer;src.playbackRate.value=rate;
+ gain.gain.value=Math.min(5,.95/sledPeak);src.connect(gain);gain.connect(sledGain);sledSource=src;src.onended=()=>{if(sledSource===src)sledSource=null;src.disconnect();gain.disconnect()};src.start();return true;
 }
 function comicLayer(day,draw){
  const joke=funnyScenes[day];if(!joke)return draw;
@@ -367,11 +367,13 @@ function paintKnut(s,day){
  }
  const dt2=s-2.95,v=lin(dt2,0,.48);
  if(dt2>=0&&dt2<=.48){ctx.save();ctx.globalAlpha=1-v;ctx.fillStyle='#fff4e4';for(let k=0;k<19;k++){const q=(k*37%101)/100,dir=k%2?1:-1,cx=x+170*scale+dir*(17+q*72)*v,cy=489-(13+q*25)*4*v*(1-v);ctx.beginPath();ctx.arc(cx,cy,2+k%3,0,2*PI);ctx.fill()}ctx.restore()}
- if(s>=2.19&&!miniCues.has('knut')){miniCues.add('knut');if(s-2.19<=.12&&miniFart(day===22?1.46:.96)){knutScene.dataset.cue=s.toFixed(3);knutScene.dataset.sound='recording'}}
+ if(s>=2.19&&!miniCues.has('knut')){miniCues.add('knut');if(motion&&s-2.19<=.10&&miniFart(day===22?1.46:.96)){knutScene.dataset.cue=s.toFixed(3);knutScene.dataset.sound='recording'}}
  heroCaption(s,day===22?[[0,'Knut schaut über das verschneite Dorf.'],[1.28,'„Hier oben hört mich bestimmt niemand …“'],[2.19,'PIP-PFFFFT!'],[2.31,'Hoppla!'],[3.01,'Knut schaut sich um.'],[3.85,'„Das war der Wind. Ganz bestimmt!“']]:[[0,'Knut genießt den Winterabend.'],[1.28,'Was gluckert denn da?'],[2.19,'BRRRP!'],[2.31,'Huch!'],[3.01,'RUMMS!'],[3.26,'„Wer war das denn?“'],[3.85,'„Oh. Das war wohl ich.“']]);
  }else{heroCaption(s,[[0,'Knut schaut über das verschneite Dorf.'],[1.42,'Was hört er da?'],[2.75,'Alles ist gut.'],[3.75,'Ein schöner Winterabend.']])}
  knutScene.dataset.pose=String(index);
 }
+// Keep the picture clock at a sound/action beat if a delayed frame would skip it.
+function miniBeatClock(now,duration,beats,previous){if(!motion)return duration;let s=Math.max(previous,Math.min(duration,(now-miniStart)/1000));if(sledEnabled){const next=beats.find(([at,key])=>!miniCues.has(key)&&at>=previous&&at<=s&&s-at>.065);if(next){miniStart+=(s-next[0])*1000;s=next[0]}}return s}
 function resetKnut(){knutScene.hidden=true;stage.style.display='';knutCtx.clearRect(0,0,960,540)}
 async function startKnut(){
  miniStop();const epoch=miniEpoch,day=miniDay,duration=day===16?5.3:5.1;miniDuration=duration*1000;
@@ -380,7 +382,7 @@ async function startKnut(){
  if(epoch!==miniEpoch||!mini.open||miniDay!==day||!active.has(day))return;
  if(!ready[0]){miniStatus.textContent='Bilder konnten nicht geladen werden. Bitte erneut versuchen.';miniReplay.disabled=false;return}
  miniPlaying=true;miniStart=performance.now();
- const frame=now=>{if(epoch!==miniEpoch||!miniPlaying||!mini.open||!active.has(day))return;const s=motion?Math.min(duration,(now-miniStart)/1000):duration;paintKnut(s,day);knutScene.dataset.progress=(s/duration).toFixed(3);if(s<duration)miniFrame=requestAnimationFrame(frame);else{miniPlaying=false;miniReplay.disabled=false}};
+ let previous=0;const frame=now=>{if(epoch!==miniEpoch||!miniPlaying||!mini.open||!active.has(day))return;const s=miniBeatClock(now,duration,[[2.19,'knut']],previous);previous=s;paintKnut(s,day);knutScene.dataset.progress=(s/duration).toFixed(3);if(s<duration)miniFrame=requestAnimationFrame(frame);else{miniPlaying=false;miniReplay.disabled=false}};
  frame(miniStart);
 }
 
@@ -472,7 +474,7 @@ function drawBook(day,s){
  bShadow(xx,493,47,.23,Math.max(0,490-yy));bPart(680,969,240,split,xx,yy,w,h*split/305,releaseAngle*(1-u)+80*u*(1-u),1);bSnow(s,4.10,xx,488,1,.45);}
  bPuff(s,at,x-76,412,-1,.80);heroCaption(s,[[0,'Vorsicht, der Stapel ist hoch!'],[at,'PFFFFT!'],[2.7,'Wackel, wackel …'],[3.16,'Ein Geschenk macht sich selbstständig!'],[4.42,'„Drei von vier. Gar nicht schlecht!“']]);}
  drawBookMore(day,s);
- const at=bookTimes[day][1];if(at!==undefined&&s>=at&&!miniCues.has('book')){miniCues.add('book');if(s-at<=.12&&miniFart(bookTimes[day][2])){bookScene.dataset.cue=s.toFixed(3);bookScene.dataset.sound='recording'}}
+ const at=bookTimes[day][1];if(at!==undefined&&s>=at&&!miniCues.has('book')){miniCues.add('book');if(motion&&s-at<=.10&&miniFart(bookTimes[day][2])){bookScene.dataset.cue=s.toFixed(3);bookScene.dataset.sound='recording'}}
  bookScene.dataset.progress=(s/bookTimes[day][0]).toFixed(3);
 }
 
@@ -580,18 +582,19 @@ function drawBookMore(day,s){
  const sx=207+(top[0]-207)*flight,sy=349+(top[1]-349)*flight-87*S(PI*flight);bGlow(sx,sy,48,flight*.65);bStar(sx,sy,16+8*flight,2*PI*flight);
  for(let n=0;n<3;n++){const dt=s-[8.52,9.16,9.79][n],u=lin(dt,0,1.4);if(dt<0||dt>1.4)continue;for(let j=0;j<22;j++){const a=j*2*PI/22,r=7+u*(55+j%4*15),x=[166,780,485][n]+Math.cos(a)*r,y=[115,100,68][n]+S(a)*r+34*u*u;bStar(x,y,3+j%3,u*PI,(1-u)*Math.min(1,dt/.12))}}
  heroCaption(s,[[0,'Der Baum bleibt dunkel.'],[1.4,'„Ich habe noch eine Bohne …“'],[2.42,'Alle halten den Atem an.'],[at,'PFFFFFFFFRRRT!'],[3.55,'Die Lichter klettern den Baum hinauf!'],[6.55,'Der Weihnachtsstern fliegt los!'],[8.15,'Weihnachten ist gerettet!'],[10.85,'„Das war bestimmt das Rentier.“'],[11.45,'Pip!'],[12,'Knut: „Na gut. Diesmal war ich es.“']]);
- if(s>=11.45&&!miniCues.has('book-second')){miniCues.add('book-second');if(s-11.45<=.12&&miniFart(1.55)){bookScene.dataset.secondCue=s.toFixed(3);bookScene.dataset.secondSound='recording'}}
+ if(s>=11.45&&!miniCues.has('book-second')){miniCues.add('book-second');if(motion&&s-11.45<=.10&&miniFart(1.55)){bookScene.dataset.secondCue=s.toFixed(3);bookScene.dataset.secondSound='recording'}}
  }
- const chimeAt=day===24?8.15:day===21?2.7:day===11||day===23?1.1:null;if(chimeAt!==null&&s>=chimeAt&&!miniCues.has('book-chime')){miniCues.add('book-chime');if(s-chimeAt<=.12)heroChime()}
+ const chimeAt=day===24?8.15:day===21?2.7:day===11||day===23?1.1:null;if(chimeAt!==null&&s>=chimeAt&&!miniCues.has('book-chime')){miniCues.add('book-chime');if(motion&&s-chimeAt<=.10)heroChime()}
 }
 
 async function startBook(){
  miniStop();resetKnut();const epoch=miniEpoch,day=miniDay,duration=bookTimes[day][0];miniDuration=duration*1000;miniCues=new Set();delete bookScene.dataset.cue;delete bookScene.dataset.sound;delete bookScene.dataset.secondCue;delete bookScene.dataset.secondSound;bookScene.dataset.progress='0';bookScene.dataset.plateDraws='0';stage.style.display='none';bookScene.hidden=false;miniReplay.disabled=true;miniStatus.textContent='Bilderbuchszene wird geladen …';
- const ready=await Promise.all([loadBook(day),bookTimes[day][1]!==undefined&&sledEnabled?Promise.race([unlockSled(),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()]);
+ const ready=await Promise.all([loadBook(day),(bookTimes[day][1]!==undefined||day===21)&&sledEnabled?Promise.race([unlockSled(),new Promise(r=>setTimeout(r,1200))]):Promise.resolve()]);
  if(epoch!==miniEpoch||miniDay!==day||!mini.open||!active.has(day))return;
  if(!ready[0]){miniStatus.textContent='Bilder konnten nicht geladen werden. Erneut versuchen.';miniReplay.disabled=false;return}
  setBookPlate(day);miniPlaying=true;miniStart=performance.now();
- const frame=now=>{if(epoch!==miniEpoch||!miniPlaying||!mini.open||!active.has(day))return;const s=motion?Math.min(duration,(now-miniStart)/1000):duration;drawBook(day,s);if(s<duration)miniFrame=requestAnimationFrame(frame);else{miniPlaying=false;miniReplay.disabled=false}};frame(miniStart)
+ const beats=[];if(bookTimes[day][1]!==undefined)beats.push([bookTimes[day][1],'book']);if(day===24)beats.push([8.15,'book-chime'],[11.45,'book-second']);else if(day===21)beats.push([2.7,'book-chime']);else if(day===11||day===23)beats.push([1.1,'book-chime']);beats.sort((a,b)=>a[0]-b[0]);let previous=0;
+ const frame=now=>{if(epoch!==miniEpoch||!miniPlaying||!mini.open||!active.has(day))return;const s=miniBeatClock(now,duration,beats,previous);previous=s;drawBook(day,s);if(s<duration)miniFrame=requestAnimationFrame(frame);else{miniPlaying=false;miniReplay.disabled=false}};frame(miniStart)
 }
 
 let miniEpoch=0;function miniStop(){miniEpoch++;cancelAnimationFrame(miniFrame);miniPlaying=false;stopSledAudio();stopHeroSounds()}

@@ -1,0 +1,3 @@
+# Gesamtabnahme – Nacharbeit 29.11.2026
+
+48 Szenen verwenden den Bilderbuchplayer; nicht gleichbedeutend mit vollständiger grafischer Abnahme. Korrekturen: Bildlade-Timeout im Kapitelplayer; Maus blickt in Laufrichtung; Toilettendeckel bewegt sich vom Schüsselrand nach oben; Dorf- und Rentieranimationen verwenden dieselbe Logik gegen übersprungene Sound-/Aktionsbeats wie Kapitel; Audiolautstärke einmal beim Dekodieren messen, statt während des Pupsgags erneut alle Samples zu durchsuchen. Bei reduzierter Bewegung keine verspäteten Töne. Kein neuer Dienst, keine Änderungen der Rätsel oder Kalenderfreigabe. Physisches iPhone und sämtliche visuelle Details weiterhin offen.
