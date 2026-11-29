@@ -1,0 +1,3 @@
+# Premium-Animationen
+
+Sechs Szenen vollständig mit unabhängigen Figurenrigs und absoluter Zeitachse neu aufgebaut: Tag 5 Schneeballschlacht (5,4 s), 6 Schlitten (5,2 s), 14 Enten (5,6 s), 16 Rentier (5,0 s), 19 Geschenke (5,8 s), 24 Finale (13,5 s). Vorbereitung, Hold, Aktion, Nachfedern, Ruhepose; Pupsaufnahmen an festen Aktionszeitpunkten; kein verspätetes Auslösen nach Audio-Ladefehlern. Der Schlitten ist ein eigenständiges Vektor-Rig statt der interpolierten Bildfolge. Keine kopierten oder verschobenen Dorfbildausschnitte. Unterhose, Eisläufer, Chor als statische Motive/Umgebung bis zur späteren Neuanimation. Restliche bestehende Szenen unverändert. Keine neuen kostenpflichtigen Werkzeuge.
