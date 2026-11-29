@@ -1,3 +1,3 @@
-# Bilderbuch-Animationsproduktion
+# Bilderbuch-Animationsproduktion – aktueller Stand
 
-Tag 16: Knut, neuer eigenständiger Bilderbuchfilm mit 16 gezeichneten Originalposen, optischem Bewegungsfluss für Zwischenbilder, H.264 bei 24 fps, ca. 4,9 s. Kein Blender-Render; dieser Schritt validiert den Illustrationsstil und ersetzt das alte Rentier-Rig. Sound bei 1,79 s, auf den Beginn der sichtbaren Wolke abgestimmt. Tag 22: altes Rentier-Rig entfernt, Originaldorf und Sternenfunkeln bleiben erhalten. Die Figurenentwürfe sind Referenzen, noch keine vollständigen Blender-Rigs. Weitere Szenen noch nicht umgebaut.
+Die frühere Vollbildinterpolation ist für die Dorfentdeckungen abgelöst. Alle 24 verwenden eine feste Hintergrundebene und getrennte gemalte Figuren-/Effektebenen; Tage 16/22 den Knut-Atlas, 22 weitere Szenen den gemeinsamen Renderer. Tag 22 hat einen eigenen höheren Pups und kleinen Schrecksprung. Details und technische Prüfwerte: `BILDERBUCH-UMSETZUNG-29-11.md`, Sollabläufe: `BILDERBUCH-PRODUKTIONSPLAN.md`. Physische Geräteabnahme und vollständige grafische Abnahme sind offen; die 24 Kapitel-Filme bleiben getrennt und unverändert.
