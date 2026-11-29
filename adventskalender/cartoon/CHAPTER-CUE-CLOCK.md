@@ -1,0 +1,3 @@
+# Ablaufsteuerung Kapitel
+
+Bei einer verzögerten Animation wird die Medienzeit am nächsten noch nicht ausgelösten, sonst übersprungenen Aktionszeitpunkt begrenzt und die Zeitbasis entsprechend verschoben. Bild und Geräusch starten im selben Bilddurchlauf. Dadurch kann die Wiedergabe bei massiven Bildrateneinbrüchen etwas länger dauern. Bei reduzierter Bewegung bleibt die Endpose ohne verspätete Tonfolge. Finale: separat feststehende Motor-, Flug- (Ausschnitt der gemalten Kulisse) und Dorfkulisse; Änderungen nur an geplanten Schnitten. Die Pups-Aufnahme kann bei nicht verfügbarem Audio weiterhin ausbleiben. Physische iPhone-Abnahme offen.
