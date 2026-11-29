@@ -1,0 +1,998 @@
+{
+  "version": 1,
+  "status": "production-plan",
+  "scope": "village",
+  "quality": {
+    "background": "immutable separate plate, no camera movement",
+    "figures": "painted transparent sprites or individually articulated layers; no full-frame redrawing or crossfades",
+    "effects": "independent shadow, puff, snow, illumination",
+    "fps": 24,
+    "format": "16:9; target 960x540 or higher; fit mobile viewport",
+    "audioToleranceSeconds": 0.1,
+    "backgroundPixelChanges": 0,
+    "assetBudget": "reuse existing approved plates/characters where they fit; compress WebP; on-demand; no paid tools",
+    "releaseGate": "actual assets and rendered visual inspection + mobile playback + measured cue timing + no background change"
+  },
+  "scenes": [
+    {
+      "day": 1,
+      "title": "Die Spielzeugmacher",
+      "plate": "Warme Werkstatt, Werkbank mit Zahnrad, Fenster",
+      "figures": "Furzipups, Tilda; Hammer, Zahnrad",
+      "durationSeconds": 6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Tilda richtet das Zahnrad aus"
+        },
+        {
+          "at": 1.1,
+          "action": "Furzipups holt mit dem Hammer aus"
+        },
+        {
+          "at": 2.1,
+          "action": "Pups lässt ein Zahnrad losrollen"
+        },
+        {
+          "at": 3,
+          "action": "Tilda fängt das Zahnrad"
+        },
+        {
+          "at": 4.5,
+          "action": "Furzipups schaut unschuldig"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.1,
+          "kind": "fart",
+          "rate": 1.03
+        }
+      ],
+      "check": "Figur und Zahnrad getrennt; exakt ein Zahnrad, Bodenkontakt",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 2,
+      "title": "Das Schaukelpferd",
+      "plate": "Spielzeugladen mit Regalen und Holzboden",
+      "figures": "Furzipups; Schaukelpferd, Mütze",
+      "durationSeconds": 5.6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Furzipups sitzt ruhig auf dem Holzpferd"
+        },
+        {
+          "at": 0.8,
+          "action": "Er beginnt zu schaukeln"
+        },
+        {
+          "at": 2,
+          "action": "Pups verstärkt die Schaukelbewegung"
+        },
+        {
+          "at": 2.8,
+          "action": "Er klammert sich fest"
+        },
+        {
+          "at": 4.2,
+          "action": "Pferd schwingt aus, beide bleiben im Bild"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2,
+          "kind": "fart",
+          "rate": 1.2
+        }
+      ],
+      "check": "Drehpunkt an Kufen; kein zweites Pferd; Schaukel schwingt gedämpft aus",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 3,
+      "title": "Der Werkstatthund",
+      "plate": "Schneebedeckter Werkstatteingang, Bank",
+      "figures": "Hund, Furzipups",
+      "durationSeconds": 5.5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Hund schnuppert an der Bank"
+        },
+        {
+          "at": 1,
+          "action": "Furzipups winkt"
+        },
+        {
+          "at": 2,
+          "action": "Pups hinter Furzipups"
+        },
+        {
+          "at": 2.2,
+          "action": "Hund zuckt, läuft zwei Schritte weg"
+        },
+        {
+          "at": 3.7,
+          "action": "Hund blickt empört zurück"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2,
+          "kind": "fart",
+          "rate": 1.1
+        }
+      ],
+      "check": "Vier Hundebeine, Pfotenkontakt, Nase und Blick eindeutig",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 4,
+      "title": "Die Wichtelunterhose",
+      "plate": "Verschneiter Hof, feste Wäscheleine und Pfosten",
+      "figures": "Furzipups; Unterhose, Klammern",
+      "durationSeconds": 5.5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Unterhose hängt ruhig"
+        },
+        {
+          "at": 1.2,
+          "action": "Furzipups tritt neben die Leine"
+        },
+        {
+          "at": 2.1,
+          "action": "Ein Pups bläht die Hose auf"
+        },
+        {
+          "at": 2.6,
+          "action": "Stoff flattert, Klammern halten"
+        },
+        {
+          "at": 4.1,
+          "action": "Hose hängt wieder, Furzipups grinst"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.1,
+          "kind": "fart",
+          "rate": 1.25
+        }
+      ],
+      "check": "Nur Stoff verformt sich; Leine, Pfosten, Hintergrund unverändert",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 5,
+      "title": "Schneeballschlacht",
+      "plate": "Werkstatthof mit Schneemauer und Tannen",
+      "figures": "Furzipups, Tilda; Schneeball, Schnee",
+      "durationSeconds": 5.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Beide stehen einander gegenüber"
+        },
+        {
+          "at": 0.9,
+          "action": "Furzipups holt aus"
+        },
+        {
+          "at": 1.85,
+          "action": "Schneeball verlässt die Hand"
+        },
+        {
+          "at": 2.15,
+          "action": "Pups erzeugt zweite Schneewolke"
+        },
+        {
+          "at": 2.55,
+          "action": "Tilda duckt sich, Schneeball trifft Schneemauer"
+        },
+        {
+          "at": 4,
+          "action": "Beide lachen"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.15,
+          "kind": "fart",
+          "rate": 1.16
+        }
+      ],
+      "check": "Ein Ball, durchgehende Flugbahn, sichtbare Handfreigabe, Wolke am Verursacher",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 6,
+      "title": "Pups-Schlitten",
+      "plate": "Feste verschneite Straße, Laternen und Häuser",
+      "figures": "Furzipups; Holzschlitten, Schal, Schnee",
+      "durationSeconds": 5.2,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Schlitten steht"
+        },
+        {
+          "at": 0.65,
+          "action": "Furzipups beugt sich vor"
+        },
+        {
+          "at": 1.2,
+          "action": "Kurzer Halt"
+        },
+        {
+          "at": 1.38,
+          "action": "Pupsstoß startet den Schlitten"
+        },
+        {
+          "at": 2.05,
+          "action": "Kurzer Sprung"
+        },
+        {
+          "at": 2.83,
+          "action": "Landung"
+        },
+        {
+          "at": 3.85,
+          "action": "Abbremsen, verlegener Blick"
+        }
+      ],
+      "audio": [
+        {
+          "at": 1.38,
+          "kind": "fart",
+          "rate": 0.86
+        }
+      ],
+      "check": "Schlitten und sitzender Fahrer verbunden; kontinuierliche Geschwindigkeit, Schal unabhängig",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 7,
+      "title": "Die alte Gaslaterne",
+      "plate": "Detailansicht derselben Gaslaterne im Schnee",
+      "figures": "Laternenflamme, Lichtschein",
+      "durationSeconds": 4.6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Laterne ist schwach"
+        },
+        {
+          "at": 1,
+          "action": "Flamme flackert"
+        },
+        {
+          "at": 1.8,
+          "action": "Laterne entzündet sich"
+        },
+        {
+          "at": 2.6,
+          "action": "Warmes Licht wird stärker"
+        },
+        {
+          "at": 3.6,
+          "action": "Licht steht ruhig"
+        }
+      ],
+      "audio": [],
+      "check": "Keine Figur nötig; Lichtmaske statt Neuzeichnung der Häuser",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 8,
+      "title": "Die Rodelwiese",
+      "plate": "Verschneiter Hang mit klarer Abfahrt",
+      "figures": "Furzipups, zweiter Wichtel; zwei Schlitten",
+      "durationSeconds": 5.7,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Zwei Wichtel warten oben"
+        },
+        {
+          "at": 1,
+          "action": "Erster Schlitten fährt an"
+        },
+        {
+          "at": 1.8,
+          "action": "Zweiter folgt"
+        },
+        {
+          "at": 2.3,
+          "action": "Turbo-Pups beschleunigt Furzipups"
+        },
+        {
+          "at": 3.7,
+          "action": "Beide bremsen"
+        },
+        {
+          "at": 4.6,
+          "action": "Schneestaub sinkt"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.3,
+          "kind": "fart",
+          "rate": 0.92
+        }
+      ],
+      "check": "Zwei getrennte Schlitten; Hang, Bergsilhouette und Kamera unverändert",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 9,
+      "title": "Das Giebelhaus",
+      "plate": "Verschneites Dach mit Kamin und beleuchtetem Fenster",
+      "figures": "Rauch, optional glühende Funken",
+      "durationSeconds": 4.5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Kamin ruhig"
+        },
+        {
+          "at": 0.7,
+          "action": "Erster Rauch steigt"
+        },
+        {
+          "at": 1.9,
+          "action": "Zwei weitere Rauchwolken"
+        },
+        {
+          "at": 3.4,
+          "action": "Rauch löst sich auf"
+        }
+      ],
+      "audio": [],
+      "check": "Rauch nur oberhalb des Schornsteins; Dach und Fenster statisch",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 10,
+      "title": "Die Dampflok",
+      "plate": "Bahnhof mit festen Gleisen und Bahnsteig",
+      "figures": "Dampflok, Räder, Treibstange, Dampf",
+      "durationSeconds": 6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Lok wartet"
+        },
+        {
+          "at": 0.9,
+          "action": "Dampfstoß"
+        },
+        {
+          "at": 1.6,
+          "action": "Lok fährt langsam los"
+        },
+        {
+          "at": 2.8,
+          "action": "Räder drehen synchron zur Wegstrecke"
+        },
+        {
+          "at": 4.7,
+          "action": "Lok rollt aus"
+        }
+      ],
+      "audio": [],
+      "check": "Feste Schiene, keine rutschenden Räder, ein Zug",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 11,
+      "title": "Der Musikpavillon",
+      "plate": "Illustrierter Pavillon mit Musikständer",
+      "figures": "Zwei Wichtel, Instrumente, Noten",
+      "durationSeconds": 6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Musiker machen sich bereit"
+        },
+        {
+          "at": 1,
+          "action": "Gemeinsamer Takt"
+        },
+        {
+          "at": 2.4,
+          "action": "Furzipups erzeugt einen falschen Ton"
+        },
+        {
+          "at": 2.7,
+          "action": "Musiker halten inne"
+        },
+        {
+          "at": 3.7,
+          "action": "Sie lachen und spielen weiter"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.4,
+          "kind": "fart",
+          "rate": 1.45
+        }
+      ],
+      "check": "Instrumente bleiben an Händen; Noten als eigenständige Partikel",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 12,
+      "title": "Die alte Brücke",
+      "plate": "Steinbrücke, festes Flussufer, Laternen",
+      "figures": "Spiegelungen auf isolierter Wasserfläche",
+      "durationSeconds": 4.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Dämmerung"
+        },
+        {
+          "at": 0.9,
+          "action": "Laternen glimmen"
+        },
+        {
+          "at": 1.7,
+          "action": "Lichtspiegelungen erscheinen"
+        },
+        {
+          "at": 3.8,
+          "action": "Ruhige sanfte Wasserbewegung"
+        }
+      ],
+      "audio": [],
+      "check": "Nur Wasserreflexe und Lichtmaske bewegen sich; Brückengeometrie stabil",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 13,
+      "title": "Der Eis-Rutscher",
+      "plate": "Gefrorener Teich, Ufer und Schneebänke",
+      "figures": "Furzipups; Schlittschuhe, Eissplitter",
+      "durationSeconds": 5.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Furzipups setzt zum Gleiten an"
+        },
+        {
+          "at": 1.2,
+          "action": "Wechsel der Standbeine"
+        },
+        {
+          "at": 2.2,
+          "action": "Pups, kurzer zusätzlicher Schwung"
+        },
+        {
+          "at": 2.55,
+          "action": "Arme rudern"
+        },
+        {
+          "at": 3.15,
+          "action": "Sanfte Landung auf dem Popo"
+        },
+        {
+          "at": 4.5,
+          "action": "Furzipups lacht"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.2,
+          "kind": "fart",
+          "rate": 1.26
+        }
+      ],
+      "check": "Kufen bleiben bis zum Sturz auf dem Eis; beide Beine und Arme sichtbar",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 14,
+      "title": "Entenparade",
+      "plate": "Verschneiter Teichrand, fester Weg",
+      "figures": "Drei Enten mit Schals",
+      "durationSeconds": 5.6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Enten laufen versetzt"
+        },
+        {
+          "at": 1.8,
+          "action": "Mittlere Ente hebt Schwanz"
+        },
+        {
+          "at": 2.42,
+          "action": "Kurzer Pups"
+        },
+        {
+          "at": 2.6,
+          "action": "Alle stoppen, Köpfe drehen sich"
+        },
+        {
+          "at": 3.7,
+          "action": "Watscheln geht weiter"
+        },
+        {
+          "at": 4.9,
+          "action": "Endpose"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.42,
+          "kind": "fart",
+          "rate": 1.55
+        }
+      ],
+      "check": "Zwei Beine je Ente, versetzte Schritte; gleiche drei Enten; kein Doppelbild",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 15,
+      "title": "Der freche Schneemann",
+      "plate": "Schneemannplatz mit Besen und Schneehaufen",
+      "figures": "Flocke, Furzipups; Karotte, Schal",
+      "durationSeconds": 5.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Karotte sitzt schief"
+        },
+        {
+          "at": 1.1,
+          "action": "Furzipups greift vorsichtig an die Nase"
+        },
+        {
+          "at": 2.1,
+          "action": "Pups; Flocke dreht den Kopf"
+        },
+        {
+          "at": 2.7,
+          "action": "Karotte wird gerade ausgerichtet"
+        },
+        {
+          "at": 4.2,
+          "action": "Flocke lächelt"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.1,
+          "kind": "fart",
+          "rate": 1.35
+        }
+      ],
+      "check": "Karotte bleibt ein Objekt; Gesicht sitzt durchgehend auf dem Kopf",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 16,
+      "title": "Das erschrockene Rentier",
+      "plate": "Bestehende feste Bilderbuchkulisse knut-plate.webp",
+      "figures": "Knut, 16 freigestellte Posen; Schatten und Pupswolke",
+      "durationSeconds": 5.3,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Ruhepose"
+        },
+        {
+          "at": 0.54,
+          "action": "Blinzeln"
+        },
+        {
+          "at": 1.28,
+          "action": "Blick zurück"
+        },
+        {
+          "at": 1.95,
+          "action": "Hocke"
+        },
+        {
+          "at": 2.19,
+          "action": "Pups"
+        },
+        {
+          "at": 2.31,
+          "action": "Absprung"
+        },
+        {
+          "at": 3.01,
+          "action": "Landung"
+        },
+        {
+          "at": 3.85,
+          "action": "Verlegenes Grinsen"
+        },
+        {
+          "at": 4.42,
+          "action": "Ruhepose"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.19,
+          "kind": "fart",
+          "rate": 0.96
+        }
+      ],
+      "check": "Bestehende Umsetzung beibehalten; identische Kulissenebene",
+      "status": "fixed-plate-implemented-visual-acceptance-open"
+    },
+    {
+      "day": 17,
+      "title": "Im Rentierstall",
+      "plate": "Innenansicht Stall mit Heu, Holzbalken und Krippe",
+      "figures": "Knut; Schwanz, Glöckchen, Stroh",
+      "durationSeconds": 5.4,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Knut steht neben der Krippe"
+        },
+        {
+          "at": 1.3,
+          "action": "Schwanz hebt sich"
+        },
+        {
+          "at": 2,
+          "action": "Dumpfer Pups"
+        },
+        {
+          "at": 2.3,
+          "action": "Stroh wirbelt kurz auf"
+        },
+        {
+          "at": 3.3,
+          "action": "Knut blickt zum Ausgang"
+        },
+        {
+          "at": 4.3,
+          "action": "Glocke schwingt aus"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2,
+          "kind": "fart",
+          "rate": 0.79
+        }
+      ],
+      "check": "Eigene Stallkulisse; Knut-Posen wiederverwenden, Stroh separat; kein Hintergrundwechsel",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 18,
+      "title": "Die Zuckerbäckerei",
+      "plate": "Backstube mit Ofen und Theke",
+      "figures": "Emil, Furzipups; Backblech, Kekse",
+      "durationSeconds": 6,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Emil stellt ein Keksblech ab"
+        },
+        {
+          "at": 1.2,
+          "action": "Furzipups schnuppert"
+        },
+        {
+          "at": 2.2,
+          "action": "Kleiner Pups"
+        },
+        {
+          "at": 2.5,
+          "action": "Ein Keks springt auf"
+        },
+        {
+          "at": 3.3,
+          "action": "Emil fängt den Keks"
+        },
+        {
+          "at": 4.5,
+          "action": "Furzipups grinst"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.2,
+          "kind": "fart",
+          "rate": 1.24
+        }
+      ],
+      "check": "Ein einzelner bewegter Keks, Ofen und Theke bleiben fest",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 19,
+      "title": "Der Geschenke-Turm",
+      "plate": "Marktplatz mit Geschenkestand",
+      "figures": "Furzipups; vier separate Geschenke",
+      "durationSeconds": 5.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Furzipups trägt vier Pakete"
+        },
+        {
+          "at": 1.4,
+          "action": "Stapel schwankt leicht"
+        },
+        {
+          "at": 2.48,
+          "action": "Pups bringt Stapel aus dem Gleichgewicht"
+        },
+        {
+          "at": 3.16,
+          "action": "Oberstes Paket kippt heraus"
+        },
+        {
+          "at": 4.1,
+          "action": "Paket landet"
+        },
+        {
+          "at": 4.6,
+          "action": "Furzipups rettet die drei anderen"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.48,
+          "kind": "fart",
+          "rate": 1.12
+        }
+      ],
+      "check": "Exakt vier Pakete, oberes löst sich ohne Kopie, drei verbleiben",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 20,
+      "title": "Die Kapelle",
+      "plate": "Kapellenfassade mit detailreichen Buntglasfenstern",
+      "figures": "Separates Fensterlicht, kleine Lichtpartikel",
+      "durationSeconds": 5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Fenster dunkel"
+        },
+        {
+          "at": 1,
+          "action": "Erstes Fenster leuchtet"
+        },
+        {
+          "at": 2,
+          "action": "Weitere Fenster folgen"
+        },
+        {
+          "at": 3.3,
+          "action": "Licht strahlt sanft in den Schnee"
+        },
+        {
+          "at": 4.2,
+          "action": "Ruhiges Licht"
+        }
+      ],
+      "audio": [],
+      "check": "Nur Lichtmasken; keine wechselnde Architektur oder Kamera",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 21,
+      "title": "Die Rathausuhr",
+      "plate": "Rathausturm, unverändertes Zifferblatt",
+      "figures": "Zwei Uhrzeiger, Glocke",
+      "durationSeconds": 5.5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Zeiger stehen"
+        },
+        {
+          "at": 1.1,
+          "action": "Zeiger setzen sich in Bewegung"
+        },
+        {
+          "at": 2.7,
+          "action": "Glocke beginnt zu schwingen"
+        },
+        {
+          "at": 3,
+          "action": "Kurzer komischer Nebenton"
+        },
+        {
+          "at": 4.4,
+          "action": "Zeiger und Glocke kommen zur Ruhe"
+        }
+      ],
+      "audio": [
+        {
+          "at": 3,
+          "kind": "fart",
+          "rate": 1.5
+        }
+      ],
+      "check": "Zeiger rotieren um festen Mittelpunkt; Glocke separat; Ziffern unverändert",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 22,
+      "title": "Der Hirsch auf dem Hügel",
+      "plate": "Bestehende feste Bilderbuchkulisse knut-plate.webp",
+      "figures": "Knut, 16 Posen; Schatten und Pupswolke",
+      "durationSeconds": 5.1,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Knut blickt ins Dorf"
+        },
+        {
+          "at": 1.28,
+          "action": "Knut schaut sich um"
+        },
+        {
+          "at": 1.95,
+          "action": "Vorbereitung"
+        },
+        {
+          "at": 2.19,
+          "action": "Hoher Pups"
+        },
+        {
+          "at": 2.31,
+          "action": "Kleiner Hopser"
+        },
+        {
+          "at": 3.01,
+          "action": "Landung"
+        },
+        {
+          "at": 3.85,
+          "action": "Ausrede: Das war der Wind"
+        },
+        {
+          "at": 4.42,
+          "action": "Ruhepose"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.19,
+          "kind": "fart",
+          "rate": 1.46
+        }
+      ],
+      "check": "Bestehende Umsetzung; anderer Gag und kleinere Sprunghöhe als Tag 16",
+      "status": "fixed-plate-implemented-visual-acceptance-open"
+    },
+    {
+      "day": 23,
+      "title": "Die Weihnachtssänger",
+      "plate": "Vorplatz mit Kapellenfenstern und Lichterkette",
+      "figures": "Furzipups, Tilda, weiterer Wichtel; Notenblätter",
+      "durationSeconds": 6.8,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Chor macht sich bereit"
+        },
+        {
+          "at": 1.1,
+          "action": "Gemeinsames Singen"
+        },
+        {
+          "at": 2.9,
+          "action": "Furzipups hält Luft an"
+        },
+        {
+          "at": 3.35,
+          "action": "Falscher Pups-Ton"
+        },
+        {
+          "at": 3.6,
+          "action": "Chor stoppt, schaut sich an"
+        },
+        {
+          "at": 4.8,
+          "action": "Gemeinsames Lachen"
+        },
+        {
+          "at": 5.6,
+          "action": "Chor singt weiter"
+        }
+      ],
+      "audio": [
+        {
+          "at": 3.35,
+          "kind": "fart",
+          "rate": 1.27
+        }
+      ],
+      "check": "Eigene Gesichter und Blickrichtungen; Notenblätter bleiben an Händen",
+      "status": "planned-not-converted"
+    },
+    {
+      "day": 24,
+      "title": "Der Weihnachtsbaum",
+      "plate": "Festplatz mit großem Baum, vollständig sichtbarer Spitze; feste Kulisse",
+      "figures": "Furzipups, Tilda, Knut; Baum, 84 Lichtpunkte, Stern, Feuerwerk",
+      "durationSeconds": 13.5,
+      "beats": [
+        {
+          "at": 0,
+          "action": "Baum dunkel, Figuren warten"
+        },
+        {
+          "at": 1.4,
+          "action": "Furzipups spannt sich an"
+        },
+        {
+          "at": 2.42,
+          "action": "Komischer Halt"
+        },
+        {
+          "at": 2.85,
+          "action": "Großer Pups startet Beleuchtung"
+        },
+        {
+          "at": 3.18,
+          "action": "Lichter von unten nach oben"
+        },
+        {
+          "at": 6.55,
+          "action": "Stern fliegt zur Baumspitze"
+        },
+        {
+          "at": 8.15,
+          "action": "Baum leuchtet, Jubel"
+        },
+        {
+          "at": 8.52,
+          "action": "Feuerwerk in drei Wellen"
+        },
+        {
+          "at": 10.85,
+          "action": "Furzipups beschuldigt Knut"
+        },
+        {
+          "at": 11.45,
+          "action": "Knut pupst zurück"
+        },
+        {
+          "at": 12,
+          "action": "Schlussgag, ruhige Endpose"
+        }
+      ],
+      "audio": [
+        {
+          "at": 2.85,
+          "kind": "fart",
+          "rate": 0.79
+        },
+        {
+          "at": 8.15,
+          "kind": "chime",
+          "rate": 1
+        },
+        {
+          "at": 11.45,
+          "kind": "fart",
+          "rate": 1.55
+        }
+      ],
+      "check": "Baumspitze, Füße und Stern vollständig im Bild; Knut bleibt dieselbe Figur; kein Figurentausch oder Flackern",
+      "status": "planned-not-converted"
+    }
+  ]
+}
